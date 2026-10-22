@@ -122,6 +122,4 @@ AGENTS.md               the entry point every agent reads (CLAUDE.md points to i
 - **No tests yet,** and no build or lint setup.
 - **Not legal advice.** The output supports analysis, but the primary texts remain authoritative.
 
-## License
-
-[MIT](LICENSE)
+Copyright (c) 2026 Marco Zamboni. All rights reserved. Licensed under the MIT License.
