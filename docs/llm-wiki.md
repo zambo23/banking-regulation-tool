@@ -22,6 +22,7 @@ Every claim must make its legal force clear. From most to least binding:
 | 3 | EBA guidelines (`eba-guidelines/`) | comply-or-explain |
 | by type | EBA Single Rulebook product pages (`eba-single-rulebook/`) | the force of the document: guidelines comply-or-explain, final draft RTS/ITS as above, reports and opinions not binding. The register adds the EBA's own `phase_status` (e.g. "Applicable", "In force"), application date and compliance deadline; prefer it over `eba-guidelines/` for a guideline's status and dates |
 | — | ECB supervisory guides (`ecb-guides/`) | ECB supervisory expectations for significant institutions; not law |
+| — | ECB thematic review reports (`ecb-reports/`, added manually) | findings of horizontal reviews and the ECB's expectations of good practice; not law, but followed up bank by bank and enforceable through SSM supervisory measures |
 | — | ECB supervisory priorities (`ecb-priorities/`) | where ECB supervisors will focus over the next three years (reviews, inspections); not law and no new requirement, but they drive SREP findings and measures |
 | — | EBA reports (`eba-reports/`) | analysis and benchmarking; not binding |
 | — | EBA consultation papers (`eba-consultation-papers/`) | **proposals only**; never present them as rules in force |
@@ -30,11 +31,11 @@ Every claim must make its legal force clear. From most to least binding:
 | 3 | ESMA guidelines and recommendations (`esma/`, `doc_type` "Guidelines & Recommendations") | comply-or-explain |
 | — | other ESMA documents (`esma/`): final reports, compliance tables, reference documents, consultation papers | by type: a final report may contain final draft RTS/ITS (the adopted text is in EUR-Lex) or final guidelines; a consultation paper is a proposal; compliance tables and reference documents are information |
 
-## The wiki (`data/03-wiki`)
+## The wiki (`data/03-wiki-banking-regulation`)
 
 ### Structure
 
-The file layout is in [folder-structure.md](folder-structure.md#wiki-data03-wiki). Keep these files up to date:
+The file layout is in [folder-structure.md](folder-structure.md#wiki-data03-wiki-banking-regulation). Keep these files up to date:
 
 - `index.md`: lists every topic wiki with a one-line description and a link (`[[irb-approach/index|IRB approach]]`). Update it whenever a topic wiki is created or its scope changes.
 - `log.md`: append-only. Each entry has the date and, for every source processed, its `data/01-raw/...` path, SHA-256 (from the register) and the articles created or updated. It is how the agent knows what has already been compiled.

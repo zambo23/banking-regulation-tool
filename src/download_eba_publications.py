@@ -237,7 +237,7 @@ def eba_reference(ptype: PublicationType, item: Item, path: Path | None) -> str:
     sources = [item.title, item.filename]
     if path and path.suffix == ".pdf" and shutil.which("pdftotext"):
         result = subprocess.run(["pdftotext", "-f", "1", "-l", "1", str(path), "-"],
-                                capture_output=True, text=True, errors="replace")
+                                capture_output=True, text=True, errors="replace", check=False)
         sources.append(result.stdout)
     refs = [m for text in sources for m in EBA_REF.finditer(text)]
     best = next((m for m in refs if m.group(1).upper() == ptype.ref_kind), refs[0] if refs else None)

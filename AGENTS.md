@@ -12,7 +12,7 @@ Instead of re-reading raw documents for every question, an LLM compiles them onc
 There are three layers:
 
 1. **Sources**: the Excel registers that track every version (`data/00-source`), the official texts downloaded by the Python scripts in `src/` (`data/01-raw`), and Markdown versions of the PDFs among them (`data/02-raw-md`). The downloaded texts are immutable.
-2. **Wiki** (`data/03-wiki`): Markdown articles written and maintained by the agent. This is the knowledge base.
+2. **Wiki** (`data/03-wiki-banking-regulation`): Markdown articles written and maintained by the agent. This is the knowledge base.
 3. **Schema** (this file, the docs below and the agent prompts `docs/agent-prompt-*.md`): the rules the agent follows to build, query and maintain the wiki.
 
 The user decides which sources matter and asks the questions. The agent does the bookkeeping: summarising, cross-referencing, citing, indexing, and flagging content that has gone stale.

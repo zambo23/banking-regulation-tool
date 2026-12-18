@@ -42,6 +42,7 @@ uv run src/cli.py ecb-prio               # ECB supervisory priorities, every edi
 uv run src/cli.py esma                   # ESMA library, section "Guidelines and Technical standards"
 uv run src/cli.py basel                  # Basel Framework (BCBS standards), current and forthcoming chapter versions
 uv run src/cli.py eba-sr                 # EBA Single Rulebook product pages: final texts with status and dates
+uv run src/cli.py dnb                    # De Nederlandsche Bank supervision publications in English
 uv run src/cli.py eba guidelines rts     # EBA publications listing, one or more of: guidelines, rts, its, reports, cp, other
 uv run src/cli.py md                     # convert new PDFs in data/01-raw to Markdown in data/02-raw-md
 uv run src/cli.py graph                  # interactive source map, see below
@@ -85,4 +86,4 @@ Re-run it after updating sources or compiling, so the map reflects the current r
 
 ## Knowledge graph
 
-Run graphify from `data/04-output` on `../03-wiki`, and write its output to `data/04-output/graphify-out/`, never inside `data/03-wiki`. The graph is a navigation aid: INFERRED edges are model guesses, and answers still come from the articles and their citations.
+Run graphify from `data/04-output` on `../03-wiki-banking-regulation`, and write its output to `data/04-output/graphify-out/`, never inside `data/03-wiki-banking-regulation`. The graph is a navigation aid: INFERRED edges are model guesses, and answers still come from the articles and their citations.

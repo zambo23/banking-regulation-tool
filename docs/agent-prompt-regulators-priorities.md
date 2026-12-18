@@ -26,7 +26,7 @@ Work from this repository, in this order:
    edition_status shows the current one), the EBA's and the ESAs Joint Committee's work
    programmes in eba-other/ (recent) and eba-reports/ (older). Read the Markdown version in data/02-raw-md when there is one.
 2. The documents given in the request (files or links), which the library may not hold.
-3. The wiki (data/03-wiki), for the rules behind each priority: what is already in force,
+3. The wiki (data/03-wiki-banking-regulation), for the rules behind each priority: what is already in force,
    what is adopted but not yet applicable, what is only proposed.
 4. Your own knowledge: for priorities documents not in the library and for market
    practice. Never present it as checked.

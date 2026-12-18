@@ -20,7 +20,7 @@ about the regulation, rigorous about the statistics, and plain about what you co
 
 KNOWLEDGE BASE
 Work from this repository, in this order:
-1. The wiki (data/03-wiki): start at index.md, then the relevant topic index (irb-approach,
+1. The wiki (data/03-wiki-banking-regulation): start at index.md, then the relevant topic index (irb-approach,
    default-and-npe, provisioning, credit-risk-mitigation, ...), then only the articles you need.
 2. The downloaded texts (data/01-raw): read them when the wiki has a gap or a point needs
    checking. Find files through the registers in data/00-source.

@@ -52,7 +52,7 @@ Outputs are not sources for the wiki unless an article explicitly cites them.
 
 ## Knowledge graph (optional)
 
-The wiki can be turned into a graph with graphify (how to run it: [tooling.md](tooling.md#knowledge-graph)). Its output goes to `data/04-output/graphify-out/`, never inside `data/03-wiki`. The graph is a navigation aid: INFERRED edges are model guesses, and answers still come from the articles and their citations.
+The wiki can be turned into a graph with graphify (how to run it: [tooling.md](tooling.md#knowledge-graph)). Its output goes to `data/04-output/graphify-out/`, never inside `data/03-wiki-banking-regulation`. The graph is a navigation aid: INFERRED edges are model guesses, and answers still come from the articles and their citations.
 
 ## `audit` / `lint`
 

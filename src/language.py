@@ -26,28 +26,31 @@ LANGUAGE_NAME = re.compile(
     rf"(?:^|[_\-\s\d]|en)(?:{LANGUAGE_CODES})(?:[_\-\s](?:tra|cor)\d*)?(?:[_\-](?:\d+|bis))?_?$"
     rf"|^(?:{LANGUAGE_CODES})_-_|[_\-\s](?:{LANGUAGE_CODES})[_\-\s](?:tra|cor)\d*", re.IGNORECASE)
 
-ENGLISH = set("the of and to in for is on that by with be as are or which shall this an should from not "
-              "have has been its their such where".split())
+ENGLISH = {
+    "the", "of", "and", "to", "in", "for", "is", "on", "that", "by", "with", "be", "as", "are", "or",
+    "which", "shall", "this", "an", "should", "from", "not", "have", "has", "been", "its", "their", "such",
+    "where",
+}
 # frequent function words of the other EU languages that are not also English words
-FOREIGN = set("""
-der die und das ist von mit für nicht auf den dem des eine einer zu im sowie oder
-le la les et du une est pour dans sur que qui aux par ces sont être leur
-el los las y del por con para una lo como entre sus ser según
-il di che della delle nel dei degli alla sono essere gli
-het van een voor op met zijn niet worden deze aan bij
-och att för som av med på inte eller skall ska
-og af ikke til skal eller fra ved
-ja ei tai sekä ovat että
-w z na się że jest oraz lub przez dla
-se je pro že nebo jsou podle
-és az hogy vagy szerint
-și în cu pentru care sau prin
-ir yra arba pagal kad
-un ar vai kas
-ning või mis
-li ta tal fil u jew
-iz za koje kao ili su
-""".split())
+FOREIGN = {
+    "der", "die", "und", "das", "ist", "von", "mit", "für", "nicht", "auf", "den", "dem", "des", "eine", "einer", "zu", "im", "sowie", "oder",
+    "le", "la", "les", "et", "du", "une", "est", "pour", "dans", "sur", "que", "qui", "aux", "par", "ces", "sont", "être", "leur",
+    "el", "los", "las", "y", "del", "por", "con", "para", "una", "lo", "como", "entre", "sus", "ser", "según",
+    "il", "di", "che", "della", "delle", "nel", "dei", "degli", "alla", "sono", "essere", "gli",
+    "het", "van", "een", "voor", "op", "met", "zijn", "niet", "worden", "deze", "aan", "bij",
+    "och", "att", "för", "som", "av", "med", "på", "inte", "eller", "skall", "ska",
+    "og", "af", "ikke", "til", "skal", "fra", "ved",
+    "ja", "ei", "tai", "sekä", "ovat", "että",
+    "w", "z", "na", "się", "że", "jest", "oraz", "lub", "przez", "dla",
+    "se", "je", "pro", "že", "nebo", "jsou", "podle",
+    "és", "az", "hogy", "vagy", "szerint",
+    "și", "în", "cu", "pentru", "care", "sau", "prin",
+    "ir", "yra", "arba", "pagal", "kad",
+    "un", "ar", "vai", "kas",
+    "ning", "või", "mis",
+    "li", "ta", "tal", "fil", "u", "jew",
+    "iz", "za", "koje", "kao", "ili", "su",
+}
 WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
 PAGES = 5  # pages of a PDF read for the check
 
@@ -72,7 +75,7 @@ def pdf_text(content: bytes) -> str | None:
     """Text of the first pages of a PDF, or None when pdftotext is not installed."""
     if not shutil.which("pdftotext"):
         return None
-    result = subprocess.run(["pdftotext", "-l", str(PAGES), "-", "-"], input=content, capture_output=True)
+    result = subprocess.run(["pdftotext", "-l", str(PAGES), "-", "-"], input=content, capture_output=True, check=False)
     return result.stdout.decode("utf-8", errors="replace")
 
 

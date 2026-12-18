@@ -12,6 +12,7 @@ Usage:
     uv run src/cli.py esma                   # ESMA library, section "Guidelines and Technical standards"
     uv run src/cli.py basel                  # Basel Framework (BCBS standards), current and forthcoming chapter versions
     uv run src/cli.py eba-sr                 # EBA Single Rulebook product pages: final guidelines, RTS and ITS with status and dates
+    uv run src/cli.py dnb                    # De Nederlandsche Bank supervision publications in English
     uv run src/cli.py md                     # convert new PDFs in data/01-raw to Markdown in data/02-raw-md (update does it too)
     uv run src/cli.py eba guidelines rts     # EBA publications listing, one or more types
     uv run src/cli.py eba reports --rescan-references   # re-read eba_reference for every downloaded file
@@ -157,6 +158,7 @@ def main() -> int:
     commands.add_parser("esma", parents=[check], help="ESMA guidelines and technical standards")
     commands.add_parser("basel", parents=[check], help="Basel Framework chapters (BCBS standards)")
     commands.add_parser("eba-sr", parents=[check], help="EBA Single Rulebook product pages (final texts, status, dates)")
+    commands.add_parser("dnb", parents=[check], help="De Nederlandsche Bank supervision publications in English")
     md = commands.add_parser("md", parents=[check], help="convert new PDFs in data/01-raw to Markdown in data/02-raw-md")
     md.add_argument("--force", action="store_true", help="reconvert every PDF, e.g. after upgrading markitdown")
     eba = commands.add_parser("eba", parents=[check, sequential], help="EBA publications, one or more types")
@@ -170,7 +172,7 @@ def main() -> int:
 
     if args.command == "graph":
         cmd = job("graph", "source_map.py", *(["--output", args.output] if args.output else []))[1]
-        return subprocess.run(cmd, cwd=ROOT).returncode
+        return subprocess.run(cmd, cwd=ROOT, check=False).returncode
 
     flags = ["--check"] if args.check else []
     if args.command == "isrb":
@@ -185,6 +187,8 @@ def main() -> int:
         jobs = [job("basel", "download_basel.py", *flags)]
     elif args.command == "eba-sr":
         jobs = [job("eba sr", "download_eba_single_rulebook.py", *flags)]
+    elif args.command == "dnb":
+        jobs = [job("dnb", "download_dnb.py", *flags)]
     elif args.command == "md":
         jobs = [job("md", "convert_pdfs.py", *flags, *(["--force"] if args.force else []))]
     elif args.command == "eba":
@@ -194,7 +198,7 @@ def main() -> int:
         jobs = [job("isrb", "download_isrb.py", *flags), job("ecb", "download_ecb_guides.py", *flags),
                 job("ecb prio", "download_ecb_priorities.py", *flags),
                 job("esma", "download_esma.py", *flags), job("basel", "download_basel.py", *flags),
-                job("eba sr", "download_eba_single_rulebook.py", *flags)]
+                job("eba sr", "download_eba_single_rulebook.py", *flags), job("dnb", "download_dnb.py", *flags)]
         jobs += [job(f"eba {t}", "download_eba_publications.py", t, *flags) for t in PUBLICATION_TYPES]
     # after downloading, convert the new PDFs to Markdown (data/02-raw-md)
     after = [job("md", "convert_pdfs.py", *flags)] if args.command == "update" else []

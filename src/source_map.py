@@ -33,7 +33,7 @@ from register import read_sheet
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "data" / "00-source"
-WIKI_DIR = ROOT / "data" / "03-wiki"
+WIKI_DIR = ROOT / "data" / "03-wiki-banking-regulation"
 OUTPUT_DIR = ROOT / "data" / "04-output"
 
 # register file -> (group shown in the map, legal force)
@@ -138,8 +138,8 @@ def read_registers(nodes: dict, edges: list, by_file: dict) -> None:
 
     for r in read_sheet(SOURCE_DIR / "eba_single_rulebook.xlsx", "documents"):
         product = r.get("product") or ""
-        force = ("rts-its" if re.search(r"technical standards", product, re.I)
-                 else "guideline" if re.search(r"guidelines|recommendation", product, re.I) else "report")
+        force = ("rts-its" if re.search(r"technical standards", product, re.IGNORECASE)
+                 else "guideline" if re.search(r"guidelines|recommendation", product, re.IGNORECASE) else "report")
         add_document(nodes, by_file, f"ebasr:{r['doc_id']}", files_of(r.get("local_file")),
                      group="EBA Single Rulebook", force=force,
                      label=r.get("eba_reference") or (r.get("title") or "")[:40],
@@ -171,16 +171,16 @@ def read_wiki(nodes: dict, edges: list, by_file: dict) -> list[str]:
         if topic_id not in nodes:
             nodes[topic_id] = {"id": topic_id, "kind": "topic", "group": "Wiki", "force": "topic", "label": topic,
                                "title": f"Topic wiki: {topic}", "date": "", "ref": "", "status": "",
-                               "path": f"data/03-wiki/{topic}/index.md", "url": "", "credit": True, "cited": False}
+                               "path": f"data/03-wiki-banking-regulation/{topic}/index.md", "url": "", "credit": True, "cited": False}
         h1 = re.search(r"(?m)^# (.+)$", text)
         updated = re.search(r"(?m)^updated: (\S+)", text)
         title = h1.group(1) if h1 else name
         node_id = f"article:{name}"
         nodes[node_id] = {"id": node_id, "kind": "article", "group": "Wiki", "force": "article", "label": title,
                           "title": title, "date": updated.group(1) if updated else "", "ref": name, "status": "",
-                          "path": f"data/03-wiki/{name}.md", "url": "", "credit": True, "cited": False}
+                          "path": f"data/03-wiki-banking-regulation/{name}.md", "url": "", "credit": True, "cited": False}
         edges.append({"s": node_id, "t": topic_id, "kind": "topic"})
-        frontmatter = re.match(r"---\n(.*?)\n---", text, re.S)
+        frontmatter = re.match(r"---\n(.*?)\n---", text, re.DOTALL)
         for cited in re.findall(r"path:\s*(\S+)", frontmatter.group(1) if frontmatter else ""):
             target = by_file.get(cited)
             if target:
@@ -188,7 +188,7 @@ def read_wiki(nodes: dict, edges: list, by_file: dict) -> list[str]:
                 edges.append({"s": node_id, "t": target, "kind": "cites"})
             else:
                 unknown.append(cited)
-        body = re.sub(r"```.*?```", "", text, flags=re.S)
+        body = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
         for link in {m.strip() for m in WIKILINK.findall(body)}:
             candidates = [link] if link in articles else [f"{topic}/{link}"] if f"{topic}/{link}" in articles \
                 else by_base.get(link, []) if "/" not in link else []

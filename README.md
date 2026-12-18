@@ -18,7 +18,7 @@ Python scripts download the official texts from EUR-Lex, the EBA, ECB Banking Su
 It follows the *LLM Wiki* pattern popularised by Andrej Karpathy: compile the documents once into a maintained knowledge base, instead of re-reading raw PDFs for every question.
 
 ```text
- EUR-Lex·EBA·ECB·ESMA·BIS     data/00-source            data/03-wiki               data/04-output
+ EUR-Lex·EBA·ECB·ESMA·BIS     data/00-source            data/03-wiki-*             data/04-output
  ─────────────────── ──►  registers (.xlsx)    ──►  interlinked Markdown   ──►  memos, comparisons,
    src/ downloaders       data/01-raw (texts)       wiki, written by the        reports
                           versioned, immutable      agent per AGENTS.md
@@ -96,7 +96,7 @@ src/                    download scripts, cli.py (entry point), register.py (sha
 data/00-source/         one Excel register per source: `documents` (current) + `history` (all versions)
 data/01-raw/            downloaded texts, never edited; old versions kept next to new ones
 data/02-raw-md/         Markdown versions of the PDFs in data/01-raw
-data/03-wiki/           the knowledge base: index.md, log.md, <topic>/<article>.md
+data/03-wiki-banking-regulation/ the knowledge base (one data/03-wiki-<topic>/ folder per general topic): index.md, log.md, <topic>/<article>.md
 data/04-output/         disposable outputs: memos, reports, graphs
 docs/                   wiki rules, workflows, folder structure, tooling, downloader notes, agent prompts
 AGENTS.md               the entry point every agent reads (CLAUDE.md points to it); links the rules in docs/

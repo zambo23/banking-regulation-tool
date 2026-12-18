@@ -27,7 +27,7 @@ Look for material published in the last 7 days (or since the date given in the r
   rows the last download marked new or updated;
 - anything the request adds (a link, a speech, a supervisory letter).
 Read each candidate (data/01-raw) far enough to understand what actually changes. Use the
-wiki (data/03-wiki) for background: what the rule was before, who it hits, what is coming.
+wiki (data/03-wiki-banking-regulation) for background: what the rule was before, who it hits, what is coming.
 
 STEP 2 - PROPOSE ANGLES
 Give me three candidate posts, best first. For each:

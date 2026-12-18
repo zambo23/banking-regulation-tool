@@ -55,7 +55,7 @@ def convert(pdf: Path) -> tuple[Path, int, float]:
     converter = f"markitdown {version('markitdown')}"
     if shutil.which("pdftotext"):
         plain = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True,
-                               errors="replace").stdout.strip()
+                               errors="replace", check=False).stdout.strip()
         words = len(plain.split())
         if words >= FALLBACK_MIN_WORDS and len(text.split()) < FALLBACK_SHARE * words:
             text, converter = plain, "pdftotext -layout, because markitdown extracted too little text"
@@ -100,7 +100,7 @@ def main() -> int:
                     print(f"  no text  {pdf.relative_to(RAW_DIR)}")
                 elif seconds > 60:
                     print(f"  slow     {pdf.relative_to(RAW_DIR)} ({seconds:.0f}s)")
-            except Exception as exc:  # a broken or encrypted PDF must not stop the run
+            except Exception as exc:  # noqa: BLE001  # a broken or encrypted PDF must not stop the run
                 failures += 1
                 print(f"  ! {pdf.relative_to(RAW_DIR)}: {type(exc).__name__}: {str(exc)[:150]}", file=sys.stderr)
             finished = done + failures

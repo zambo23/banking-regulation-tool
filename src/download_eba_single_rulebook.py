@@ -109,7 +109,7 @@ class Document:
 
     @property
     def doc_id(self) -> str:
-        key = "|".join((self.product_url, self.phase_title, self.title))
+        key = f"{self.product_url}|{self.phase_title}|{self.title}"
         return hashlib.sha1(key.encode()).hexdigest()[:10]
 
     @property
@@ -273,7 +273,7 @@ def eba_reference(document: Document, path: Path | None) -> str:
     sources = [document.title, document.filename, document.phase_title]
     if path and path.suffix == ".pdf" and shutil.which("pdftotext"):
         result = subprocess.run(["pdftotext", "-f", "1", "-l", "1", str(path), "-"],
-                                capture_output=True, text=True, errors="replace")
+                                capture_output=True, text=True, errors="replace", check=False)
         sources.append(result.stdout)
     for text in sources:
         m = EBA_REF.search(text)
